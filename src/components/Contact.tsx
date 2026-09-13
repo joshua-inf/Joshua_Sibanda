@@ -30,18 +30,24 @@ const Contact: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-slate-900 transition-colors duration-300">
+    <section id="contact" className="py-24 bg-stone-50 dark:bg-stone-950 transition-colors duration-300">
       <div className="container">
-        <h2 className="section-title">Get In Touch</h2>
+        <div className="text-center mb-16">
+          <p className="text-sm font-body font-medium tracking-wider uppercase text-ink-200 dark:text-ink-100 mb-4">
+            Get In Touch
+          </p>
+          <h2 className="text-4xl md:text-5xl font-heading font-medium text-ink-900 dark:text-stone-50">
+            Let's Connect
+          </h2>
+        </div>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
           <div className="space-y-6">
-            <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4 transition-colors">Let's Connect</h3>
-            <p className="text-lg text-slate-650 dark:text-slate-300 leading-relaxed transition-colors">
-              I'm always interested in new opportunities, collaborations, 
-              and discussions about technology. Whether you have a project 
-              in mind or just want to say hello, feel free to reach out!
+            <p className="text-ink-500 dark:text-ink-200 leading-relaxed font-body">
+              I'm always interested in new opportunities, collaborations,
+              and discussions about technology. Whether you have a project
+              in mind or just want to say hello, feel free to reach out.
             </p>
-            <div className="space-y-3 text-slate-650 dark:text-slate-300 transition-colors">
+            <div className="space-y-3 text-ink-500 dark:text-ink-200 font-body text-sm">
               <p className="flex items-center gap-2">
                 <span>📍</span> Based in Zambia
               </p>
@@ -53,10 +59,10 @@ const Contact: React.FC = () => {
               </p>
             </div>
           </div>
-          
-          <form onSubmit={handleSubmit} className="space-y-6 bg-white dark:bg-slate-800 p-8 rounded-lg border border-slate-200 dark:border-slate-700 transition-colors duration-300">
+
+          <form onSubmit={handleSubmit} className="space-y-6 bg-stone-50 dark:bg-stone-900 p-8 rounded-lg border border-stone-200 dark:border-stone-800 transition-colors duration-300">
             <div>
-              <label htmlFor="name" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2 transition-colors">
+              <label htmlFor="name" className="block text-sm font-body font-medium text-ink-500 dark:text-ink-200 mb-2">
                 Name
               </label>
               <input
@@ -66,13 +72,13 @@ const Contact: React.FC = () => {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all transition-colors duration-300"
+                className="w-full px-4 py-3 bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 rounded-lg text-ink-900 dark:text-stone-100 placeholder-ink-200 dark:placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-ink-900 dark:focus:ring-stone-300 focus:border-transparent transition-all font-body text-sm"
                 placeholder="Your name"
               />
             </div>
-            
+
             <div>
-              <label htmlFor="email" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2 transition-colors">
+              <label htmlFor="email" className="block text-sm font-body font-medium text-ink-500 dark:text-ink-200 mb-2">
                 Email
               </label>
               <input
@@ -82,13 +88,13 @@ const Contact: React.FC = () => {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all transition-colors duration-300"
+                className="w-full px-4 py-3 bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 rounded-lg text-ink-900 dark:text-stone-100 placeholder-ink-200 dark:placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-ink-900 dark:focus:ring-stone-300 focus:border-transparent transition-all font-body text-sm"
                 placeholder="your.email@example.com"
               />
             </div>
-            
+
             <div>
-              <label htmlFor="message" className="block text-sm font-medium text-slate-600 dark:text-slate-300 mb-2 transition-colors">
+              <label htmlFor="message" className="block text-sm font-body font-medium text-ink-500 dark:text-ink-200 mb-2">
                 Message
               </label>
               <textarea
@@ -98,14 +104,14 @@ const Contact: React.FC = () => {
                 value={formData.message}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 bg-slate-50 dark:bg-slate-900 border border-slate-300 dark:border-slate-600 rounded-lg text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all resize-vertical transition-colors duration-300"
+                className="w-full px-4 py-3 bg-stone-100 dark:bg-stone-950 border border-stone-200 dark:border-stone-800 rounded-lg text-ink-900 dark:text-stone-100 placeholder-ink-200 dark:placeholder-stone-600 focus:outline-none focus:ring-2 focus:ring-ink-900 dark:focus:ring-stone-300 focus:border-transparent transition-all resize-vertical font-body text-sm"
                 placeholder="Your message..."
               />
             </div>
-            
+
             <button
               type="submit"
-              className="w-full btn btn-primary"
+              className="w-full px-6 py-3 bg-ink-900 hover:bg-ink-800 text-white rounded-lg transition-all font-body font-medium text-sm"
             >
               Send Message
             </button>

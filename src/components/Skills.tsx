@@ -1,79 +1,109 @@
 import React from 'react';
 import Link from 'next/link';
 
-type Skill = {
-  name: string;
-  category: 'frontend' | 'backend' | 'database' | 'tool';
-};
+const categories = [
+  {
+    title: 'Programming Languages',
+    items: ['JavaScript', 'TypeScript', 'Python', 'C#', 'Java', 'SQL'],
+  },
+  {
+    title: 'Frameworks & Libraries',
+    items: [
+      'React.js', 'Vite', 'Vue.js',
+      'Node.js + Express.js', 'ASP.NET Core', 'ASP.NET Blazor', 'MudBlazor',
+      'React Native', 'Flutter (beginner)',
+      'Tailwind CSS', 'Bootstrap', 'Framer Motion',
+    ],
+  },
+  {
+    title: 'Web Development',
+    items: [
+      'React.js (Hooks & Context API)', 'Tailwind CSS', 'Bootstrap',
+      'Node.js (Express.js)', 'ASP.NET (Blazor Server & WASM)',
+      'Redux Toolkit', 'Context API',
+      'RESTful APIs', 'Axios', 'Supabase',
+      'Tumeny & Pesapal payment APIs',
+      'JWT Authentication', 'HTTPS', 'Input Validation',
+      'Responsive Design & UI/UX Optimization',
+    ],
+  },
+  {
+    title: 'Infrastructure & DevOps',
+    items: [
+      'Linux VPS Management (Ubuntu)', 'Coolify',
+      'Nginx & Traefik (reverse proxies, load balancing)',
+      'PM2 process management', 'Docker containerization',
+      'pnpm package management', 'Git / GitHub',
+      'Postman', 'JetBrains Rider', 'VS Code',
+    ],
+  },
+  {
+    title: 'Databases',
+    items: [
+      'MySQL', 'MongoDB', 'Supabase (PostgreSQL)',
+      'CRUD Operations', 'Schema Design', 'Query Optimization',
+      'JSON & JSONB data handling',
+    ],
+  },
+  {
+    title: 'Dev Tools & Communication',
+    items: [
+      'VS Code', 'Rider', 'Postman', 'Git / GitHub', 'Figma',
+      'Adobe Photoshop & Illustrator',
+      'Technical Writing & Research',
+      'Microsoft Office Suite',
+      'Agile Collaboration & Version Control Workflows',
+    ],
+  },
+];
 
 const Skills: React.FC = () => {
-  const skills: Skill[] = [
-    // Frontend
-    { name: 'React', category: 'frontend' },
-    { name: 'Tailwind CSS', category: 'frontend' },
-    { name: 'Vite', category: 'frontend' },
-    { name: 'Next.js', category: 'frontend' },
-    
-    // Backend
-    { name: 'Node.js', category: 'backend' },
-    { name: 'Express', category: 'backend' },
-    { name: 'Python FastAPI', category: 'backend' },
-    { name: 'Flask', category: 'backend' },
-    { name: '.NET Blazor', category: 'backend' },
-    
-    // Databases
-    { name: 'MySQL', category: 'database' },
-    { name: 'Supabase', category: 'database' },
-    { name: 'PostgreSQL', category: 'database' },
-    
-    // Tools
-    { name: 'Git', category: 'tool' },
-    { name: 'Docker', category: 'tool' },
-    { name: 'REST APIs', category: 'tool' },
-    { name: 'Google Cloud', category: 'tool' },
-  ];
-
-  const categories = {
-    frontend: 'Frontend',
-    backend: 'Backend', 
-    database: 'Databases',
-    tool: 'Tools & Technologies'
-  };
-
-  const getSkillsByCategory = (category: Skill['category']) => {
-    return skills.filter(skill => skill.category === category);
-  };
-
   return (
-    <section id="skills" className="py-20 bg-slate-100/50 dark:bg-slate-800/50 transition-colors duration-300">
+    <section id="skills" className="py-24 bg-stone-50 dark:bg-stone-950 transition-colors duration-300">
       <div className="container">
-        <h2 className="section-title">Skills & Technologies</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-          {Object.entries(categories).map(([key, title]) => (
-            <div key={key} className="bg-white dark:bg-slate-800 rounded-lg p-6 border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-colors duration-300">
-              <h3 className="text-xl font-semibold text-blue-600 dark:text-blue-400 mb-4">{title}</h3>
-              <div className="flex flex-wrap gap-2">
-                {getSkillsByCategory(key as Skill['category']).map((skill, index) => (
-                  <span 
-                    key={index}
-                    className="px-3 py-1 bg-blue-550/5 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md text-sm font-medium border border-blue-100 dark:border-blue-500/20 transition-colors duration-300"
-                  >
-                    {skill.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-          ))}
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
+          <div className="lg:col-span-4">
+            <p className="text-sm font-body font-medium tracking-wider uppercase text-ink-200 dark:text-ink-100 mb-6">
+              Capabilities
+            </p>
+            <h2 className="text-4xl md:text-5xl font-heading font-medium leading-[1.05] text-ink-900 dark:text-stone-50 mb-6">
+              Skills & Technologies
+            </h2>
+            <p className="text-ink-500 dark:text-ink-200 font-body text-sm leading-relaxed mb-8 max-w-sm">
+              A pragmatic toolkit spanning full-stack web development,
+              mobile apps, database architecture, and cloud infrastructure.
+            </p>
+            <Link
+              href="/skills"
+              className="inline-flex items-center text-sm font-body font-medium text-ink-900 dark:text-stone-100 hover:text-ink-500 dark:hover:text-ink-200 transition-colors group"
+            >
+              Explore Detailed Narrative
+              <span className="transform group-hover:translate-x-1 transition-transform ml-1.5">→</span>
+            </Link>
+          </div>
 
-        <div className="text-center">
-          <Link
-            href="/skills"
-            className="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded-lg transition-colors inline-flex items-center gap-2 group"
-          >
-            Explore Detailed Skills Narrative
-            <span className="transform group-hover:translate-x-1 transition-transform">→</span>
-          </Link>
+          <div className="lg:col-span-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-12">
+              {categories.map((cat) => (
+                <div key={cat.title}>
+                  <h3 className="text-sm font-body font-medium tracking-wider uppercase text-ink-200 dark:text-ink-100 mb-4">
+                    {cat.title}
+                  </h3>
+                  <ul className="space-y-2.5">
+                    {cat.items.map((skill) => (
+                      <li
+                        key={skill}
+                        className="flex items-start text-ink-900 dark:text-stone-100 font-body text-base leading-snug"
+                      >
+                        <span className="w-1.5 h-1.5 rounded-full bg-ink-900 dark:bg-stone-100 mr-3 mt-2 flex-shrink-0" />
+                        {skill}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>

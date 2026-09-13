@@ -3,20 +3,26 @@ import Link from "next/link";
 import { BLOG_POSTS } from "../data/blogPosts";
 
 const BlogSection: React.FC = () => {
-  // Take the latest 3 posts
   const latestPosts = BLOG_POSTS.slice(0, 3);
 
   return (
-    <section id="blog-section" className="py-20 bg-slate-100/50 dark:bg-slate-800/50 transition-colors duration-300">
+    <section id="blog-section" className="py-24 bg-stone-100/50 dark:bg-stone-900/50 transition-colors duration-300">
       <div className="container">
-        <div className="flex flex-col md:flex-row justify-between items-center mb-12">
+        <div className="flex flex-col md:flex-row justify-between items-start mb-16">
           <div>
-            <h2 className="text-4xl font-bold text-slate-900 dark:text-white mb-2 transition-colors">Latest Articles</h2>
-            <p className="text-slate-600 dark:text-slate-400 transition-colors">Thoughts, guides, and insights on software development.</p>
+            <p className="text-sm font-body font-medium tracking-wider uppercase text-ink-200 dark:text-ink-100 mb-4">
+              Writing
+            </p>
+            <h2 className="text-4xl md:text-5xl font-heading font-medium text-ink-900 dark:text-stone-50 mb-3">
+              Latest Articles
+            </h2>
+            <p className="text-ink-500 dark:text-ink-200 font-body">
+              Thoughts, guides, and insights on software development.
+            </p>
           </div>
           <Link
             href="/blog"
-            className="mt-4 md:mt-0 px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white rounded-lg border border-slate-250 dark:border-slate-700 hover:border-blue-500 transition-all font-medium text-sm text-center"
+            className="mt-4 md:mt-0 px-5 py-2.5 border border-stone-300 dark:border-stone-700 hover:border-ink-900 dark:hover:border-stone-300 text-ink-900 dark:text-stone-100 rounded-lg transition-all font-body font-medium text-sm text-center"
           >
             View All Posts
           </Link>
@@ -26,49 +32,46 @@ const BlogSection: React.FC = () => {
           {latestPosts.map((post) => (
             <div
               key={post.id}
-              className="bg-white dark:bg-slate-800 rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 hover:border-blue-500 transition-all duration-300 hover:transform hover:scale-[1.02] flex flex-col h-full group"
+              className="bg-stone-50 dark:bg-stone-900 rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800 hover:border-ink-900 dark:hover:border-stone-300 transition-all duration-300 flex flex-col h-full group"
             >
               {post.image && (
-                <div className="h-48 overflow-hidden border-b border-slate-200 dark:border-slate-700 select-none">
+                <div className="h-48 overflow-hidden border-b border-stone-200 dark:border-stone-800">
                   <img
                     src={post.image?.src || post.image}
                     alt={post.title}
-                    className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.02] transition-transform duration-500"
                   />
                 </div>
               )}
               <div className="p-6 flex flex-col flex-grow">
-                {/* Meta details */}
                 <div className="flex items-center justify-between mb-4">
-                  <span className="px-2.5 py-0.5 bg-blue-50 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 rounded-md text-xs font-semibold uppercase tracking-wider border border-blue-100 dark:border-blue-500/20">
+                  <span className="px-2.5 py-0.5 bg-stone-100 dark:bg-stone-800 text-ink-500 dark:text-ink-200 rounded-md text-xs font-body font-medium uppercase tracking-wider border border-stone-200 dark:border-stone-800">
                     {post.category}
                   </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400">{post.readTime}</span>
+                  <span className="text-xs text-ink-200 dark:text-ink-100 font-body">{post.readTime}</span>
                 </div>
 
-                {/* Title and Excerpt */}
-                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-3 line-clamp-2 hover:text-blue-600 dark:hover:text-blue-400 transition-colors">
+                <h3 className="text-xl font-heading font-medium text-ink-900 dark:text-stone-50 mb-3 line-clamp-2 hover:text-ink-500 dark:hover:text-ink-200 transition-colors">
                   <Link href={`/blog/${post.slug}`}>{post.title}</Link>
                 </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm mb-6 leading-relaxed flex-grow line-clamp-3">
+                <p className="text-ink-500 dark:text-ink-200 text-sm mb-6 leading-relaxed flex-grow line-clamp-3 font-body">
                   {post.excerpt}
                 </p>
 
-                {/* Footer details */}
-                <div className="flex items-center justify-between pt-4 border-t border-slate-200 dark:border-slate-700/50 mt-auto">
+                <div className="flex items-center justify-between pt-4 border-t border-stone-200 dark:border-stone-800 mt-auto">
                   <div className="flex items-center gap-2">
                     <img
                       src={post.author.avatar}
                       alt={post.author.name}
-                      className="w-6 h-6 rounded-lg object-cover"
+                      className="w-6 h-6 rounded-full object-cover"
                     />
-                    <span className="text-xs font-medium text-slate-600 dark:text-slate-300">{post.author.name}</span>
+                    <span className="text-xs font-body font-medium text-ink-500 dark:text-ink-200">{post.author.name}</span>
                   </div>
                   <Link
                     href={`/blog/${post.slug}`}
-                    className="text-xs font-bold text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 transition-colors inline-flex items-center gap-1 group"
+                    className="text-xs font-body font-medium text-ink-900 dark:text-stone-100 hover:text-ink-500 dark:hover:text-ink-200 transition-colors inline-flex items-center gap-1 group"
                   >
-                    Read Post 
+                    Read Post
                     <span className="transform group-hover:translate-x-1 transition-transform">→</span>
                   </Link>
                 </div>

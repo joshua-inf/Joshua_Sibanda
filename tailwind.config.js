@@ -9,17 +9,18 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        heading: ['var(--font-pacifico)', 'cursive'],  // for hero headings
-        body: ['var(--font-poppins)', 'sans-serif'],   // for regular text
+        heading: ['var(--font-heading)', 'Georgia', 'serif'],
+        body: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       colors: {
-        primary: {
-          50: '#eff6ff',
-          500: '#3b82f6',
-          600: '#2563eb',
-          700: '#1d4ed8',
-        }
-      }
+        ink: {
+          900: '#141413',
+          800: '#2a2927',
+          500: '#5c5b58',
+          200: '#a8a6a1',
+          100: '#d6d4cf',
+        },
+      },
     },
   },
   plugins: [],

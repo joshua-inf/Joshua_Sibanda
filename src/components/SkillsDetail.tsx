@@ -171,62 +171,56 @@ const SKILLS_DATA: SkillCategory[] = [
 
 const SkillsDetail: React.FC = () => {
   return (
-    <div className="min-h-screen pt-28 pb-20 bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 transition-colors duration-300">
+    <div className="min-h-screen pt-28 pb-20 bg-stone-50 dark:bg-stone-950 text-ink-900 dark:text-stone-100 transition-colors duration-300">
       <div className="container max-w-5xl mx-auto">
-        {/* Navigation & Header */}
         <div className="mb-12">
           <Link
             href="/#skills"
-            className="inline-flex items-center text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-blue-650 dark:hover:text-blue-400 transition-colors mb-3 group"
+            className="inline-flex items-center text-sm font-body font-medium text-ink-500 dark:text-ink-200 hover:text-ink-900 dark:hover:text-stone-50 transition-colors mb-3 group"
           >
             <span className="transform group-hover:-translate-x-1 transition-transform mr-1.5">←</span>
             Back to Home
           </Link>
-          <h1 className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white transition-colors">Skills Narrative</h1>
-          <p className="text-slate-600 dark:text-slate-400 mt-2 transition-colors">
+          <h1 className="text-4xl md:text-5xl font-heading font-medium text-ink-900 dark:text-stone-50 transition-colors">Skills Narrative</h1>
+          <p className="text-ink-500 dark:text-ink-200 mt-2 transition-colors font-body">
             An in-depth guide to my technical expertise, capabilities, and practical deployments.
           </p>
         </div>
 
-        {/* Skill Categories Section */}
         <div className="space-y-16">
           {SKILLS_DATA.map((cat, cIdx) => (
             <section
               key={cIdx}
-              className="p-8 bg-white dark:bg-slate-850 rounded-lg border border-slate-200 dark:border-slate-800 transition-colors duration-300"
+              className="p-8 bg-stone-50 dark:bg-stone-900 rounded-lg border border-stone-200 dark:border-stone-800 transition-colors duration-300"
             >
               <div className="mb-8">
-                <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2 transition-colors">{cat.title}</h2>
-                <p className="text-slate-600 dark:text-slate-400 text-sm max-w-3xl leading-relaxed transition-colors">
+                <h2 className="text-2xl font-heading font-medium text-ink-900 dark:text-stone-50 mb-2 transition-colors">{cat.title}</h2>
+                <p className="text-ink-500 dark:text-ink-200 text-sm max-w-3xl leading-relaxed transition-colors font-body">
                   {cat.description}
                 </p>
               </div>
 
-              {/* Individual Skills list */}
-              <div className="space-y-8 divide-y divide-slate-200 dark:divide-slate-800">
+              <div className="space-y-8 divide-y divide-stone-200 dark:divide-stone-800">
                 {cat.skills.map((skill, sIdx) => (
                   <div
                     key={sIdx}
                     className={`pt-6 ${sIdx === 0 ? "pt-0 border-t-0" : ""}`}
                   >
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                      {/* Name */}
                       <div className="md:col-span-1">
-                        <h3 className="text-lg font-semibold text-blue-600 dark:text-blue-400 transition-colors">
+                        <h3 className="text-lg font-heading font-medium text-ink-900 dark:text-stone-50 transition-colors">
                           {skill.name}
                         </h3>
                       </div>
 
-                      {/* Details & Project links */}
                       <div className="md:col-span-2 space-y-4">
-                        <p className="text-slate-650 dark:text-slate-300 text-sm leading-relaxed transition-colors">
+                        <p className="text-ink-500 dark:text-ink-200 text-sm leading-relaxed transition-colors font-body">
                           {skill.description}
                         </p>
 
-                        {/* Associated Projects */}
                         {skill.projects.length > 0 && (
                           <div className="pt-2">
-                            <span className="text-xs font-semibold text-slate-550 dark:text-slate-400 uppercase tracking-wider block mb-2 transition-colors">
+                            <span className="text-xs font-body font-medium text-ink-200 dark:text-ink-100 uppercase tracking-wider block mb-2 transition-colors">
                               Incorporated In:
                             </span>
                             <div className="flex flex-wrap gap-2">
@@ -234,9 +228,9 @@ const SkillsDetail: React.FC = () => {
                                 <Link
                                   key={pIdx}
                                   href={`/projects/${proj.slug}`}
-                                  className="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-950 dark:hover:text-white rounded-md border border-slate-200 dark:border-slate-700 transition-colors"
+                                  className="px-2.5 py-1 bg-stone-100 hover:bg-stone-200 dark:bg-stone-800 dark:hover:bg-stone-700 text-xs font-body font-medium text-ink-900 dark:text-stone-100 hover:text-ink-500 dark:hover:text-ink-200 rounded-md border border-stone-200 dark:border-stone-700 transition-colors"
                                 >
-                                  💼 {proj.title}
+                                  {proj.title}
                                 </Link>
                               ))}
                             </div>

@@ -36,13 +36,13 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-50 font-body antialiased flex flex-col min-h-screen transition-colors duration-300">
+      <body className="bg-stone-50 text-ink-900 dark:bg-stone-950 dark:text-stone-100 font-body font-light antialiased flex flex-col min-h-screen transition-colors duration-300">
         <ClientLayout>
           <Header />
           <main className="flex-grow">{children}</main>
-          <footer className="bg-slate-150 dark:bg-slate-800 border-t border-slate-200 dark:border-slate-700 py-6 transition-colors duration-300">
+          <footer className="bg-stone-100 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 py-8 transition-colors duration-300">
             <div className="container text-center">
-              <p className="text-slate-600 dark:text-slate-400">
+              <p className="text-ink-200 dark:text-stone-500 font-body text-sm">
                 &copy; {new Date().getFullYear()} Joshua Sibanda. All rights reserved.
               </p>
             </div>

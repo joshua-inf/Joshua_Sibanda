@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Poppins:wght@300;400;500;600&display=swap');
 
 :root {
-  --font-poppins: 'Poppins', sans-serif;
-  --font-pacifico: 'Pacifico', cursive;
+  --font-heading: 'Fraunces', Georgia, serif;
+  --font-body: 'Poppins', system-ui, sans-serif;
 }
 
 @tailwind base;
@@ -13,29 +13,29 @@
   html {
     scroll-behavior: smooth;
   }
-  
+
   body {
-    @apply bg-slate-50 text-slate-900 dark:bg-slate-900 dark:text-slate-50 transition-colors duration-300;
+    @apply bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-200 transition-colors duration-300;
   }
 }
 
 @layer components {
   .btn {
-    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-slate-50 dark:focus:ring-offset-slate-900;
+    @apply px-6 py-3 rounded-lg font-semibold transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-stone-50 dark:focus:ring-offset-stone-950;
   }
-  
+
   .btn-primary {
-    @apply bg-blue-500 hover:bg-blue-600 focus:ring-blue-500 text-white;
+    @apply bg-stone-800 hover:bg-stone-900 focus:ring-stone-800 text-white;
   }
-  
+
   .btn-secondary {
-    @apply bg-transparent border border-slate-300 dark:border-slate-600 hover:border-blue-500 text-slate-750 dark:text-slate-300 hover:text-blue-550 dark:hover:text-white transition-all duration-300;
+    @apply bg-transparent border border-stone-300 dark:border-stone-700 hover:border-stone-800 dark:hover:border-stone-300 text-stone-700 dark:text-stone-300 hover:text-stone-900 dark:hover:text-stone-100 transition-all duration-300;
   }
-  
+
   .section-title {
-    @apply text-4xl md:text-5xl font-bold text-center mb-12 text-slate-900 dark:text-white;
+    @apply text-4xl md:text-5xl font-bold text-center mb-12 text-stone-900 dark:text-stone-50;
   }
-  
+
   .container {
     @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
   }
