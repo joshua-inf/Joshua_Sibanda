@@ -2,6 +2,9 @@ packages:
   - 'packages/*'
   - 'apps/*'
 
+allowBuilds:
+  unrs-resolver: set this to true or false
+
 pnpm:
   allowBuilds:
     - lint
