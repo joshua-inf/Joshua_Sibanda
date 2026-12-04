@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { BLOG_POSTS } from "../data/blogPosts";
@@ -11,34 +13,40 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ slug }) => {
 
   if (!post) {
     return (
-      <div className="min-h-screen pt-28 pb-20 bg-stone-50 dark:bg-stone-950 text-ink-900 dark:text-stone-100 flex items-center justify-center transition-colors duration-300">
-        <div className="text-center">
-          <h2 className="text-2xl font-heading font-medium text-ink-900 dark:text-stone-50 mb-4">Article Not Found</h2>
-          <Link
-            href="/blog"
-            className="px-5 py-2.5 bg-ink-900 hover:bg-ink-800 text-white rounded-lg font-body font-medium transition-all"
-          >
-            Back to Articles
-          </Link>
+      <div className="min-h-screen pt-28 pb-20 bg-terminal-bg text-terminal-text flex items-center justify-center">
+        <div className="terminal-window max-w-md text-center p-8">
+          <div className="terminal-header">
+            <div className="terminal-dot terminal-dot-close" />
+            <div className="terminal-dot terminal-dot-minimize" />
+            <div className="terminal-dot terminal-dot-maximize" />
+            <span className="terminal-title">error.sh</span>
+          </div>
+          <div className="p-6">
+            <h2 className="text-terminal-red font-terminal text-xl mb-4">ERROR 404</h2>
+            <p className="text-terminal-textMuted font-mono mb-6">ARTICLE NOT FOUND IN LOG ARCHIVE</p>
+            <Link href="/blog" className="btn-terminal btn-terminal-primary inline-block">
+              RETURN TO BLOG INDEX
+            </Link>
+          </div>
         </div>
       </div>
     );
   }
 
-  const parseInlineMarkdown = (text: string) => {
+  const parseInlineCode = (text: string) => {
     const parts = text.split(/(`[^`]+`)/g);
     return parts.map((part, index) => {
       if (part.startsWith("`") && part.endsWith("`")) {
         return (
           <code
             key={index}
-            className="bg-stone-200 dark:bg-stone-800 px-1.5 py-0.5 rounded text-sm text-ink-900 dark:text-stone-100 font-mono border border-stone-300 dark:border-stone-700"
+            className="bg-terminal-bg border border-terminal-border/50 px-1.5 py-0.5 text-terminal-green font-mono text-sm"
           >
             {part.slice(1, -1)}
           </code>
         );
       }
-      return part;
+      return <span key={index}>{part}</span>;
     });
   };
 
@@ -50,12 +58,19 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ slug }) => {
         return (
           <div
             key={index}
-            className="my-8 rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800"
+            className="my-8 terminal-window overflow-hidden"
           >
+            <div className="terminal-header border-b border-terminal-border">
+              <div className="terminal-dot terminal-dot-close" />
+              <div className="terminal-dot terminal-dot-minimize" />
+              <div className="terminal-dot terminal-dot-maximize" />
+              <span className="terminal-title ml-3">figure_{index}.png</span>
+            </div>
             <img
               src={src}
-              alt="Field work and briefings"
-              className="w-full h-auto object-cover object-top max-h-[450px]"
+              alt="Article illustration"
+              className="w-full h-auto object-cover object-top max-h-[400px] opacity-90"
+              style={{ filter: 'contrast(1.05) brightness(0.95) saturate(0.85)' }}
             />
           </div>
         );
@@ -63,33 +78,51 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ slug }) => {
 
       if (block.startsWith("```")) {
         const lines = block.split("\n");
-        const language = lines[0].replace("```", "").trim();
+        const language = lines[0].replace("```", "").trim() || "code";
         const code = lines.slice(1, -1).join("\n");
         return (
-          <pre
+          <div
             key={index}
-            className="bg-ink-900 dark:bg-stone-950 p-5 rounded-lg border border-stone-200 dark:border-stone-800 text-sm overflow-x-auto my-6 font-mono text-stone-300"
+            className="terminal-window my-6 overflow-x-auto"
           >
-            <div className="flex justify-between items-center text-xs text-stone-500 border-b border-stone-800 pb-2 mb-3 select-none">
-              <span>{language || "code"}</span>
-              <span>copy</span>
+            <div className="terminal-header border-b border-terminal-border flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <div className="terminal-dot terminal-dot-close" />
+                <div className="terminal-dot terminal-dot-minimize" />
+                <div className="terminal-dot terminal-dot-maximize" />
+              </div>
+              <span className="terminal-title mr-3">{language}</span>
+              <button
+                className="btn-terminal text-xs px-2 py-1"
+                onClick={() => navigator.clipboard.writeText(code)}
+              >
+                COPY
+              </button>
             </div>
-            <code>{code}</code>
-          </pre>
+            <pre className="p-4 font-mono text-sm text-terminal-text overflow-x-auto">
+              <code>{code}</code>
+            </pre>
+          </div>
         );
       }
 
       if (block.startsWith("### ")) {
         return (
-          <h3 key={index} className="text-xl font-heading font-medium text-ink-900 dark:text-stone-50 mt-8 mb-4">
-            {block.replace("### ", "")}
+          <h3
+            key={index}
+            className="text-terminal-green font-terminal text-lg uppercase tracking-wider mt-8 mb-4 flex items-center gap-2"
+          >
+            <span className="text-terminal-amber">&gt;</span> {block.replace("### ", "").toUpperCase()}
           </h3>
         );
       }
       if (block.startsWith("## ")) {
         return (
-          <h2 key={index} className="text-2xl font-heading font-medium text-ink-900 dark:text-stone-50 mt-10 mb-4">
-            {block.replace("## ", "")}
+          <h2
+            key={index}
+            className="text-terminal-green font-terminal text-xl uppercase tracking-wider mt-10 mb-4 flex items-center gap-2"
+          >
+            <span className="text-terminal-amber">&gt;</span> {block.replace("## ", "").toUpperCase()}
           </h2>
         );
       }
@@ -99,10 +132,14 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ slug }) => {
           .split("\n")
           .map((item) => item.trim().replace("- ", ""));
         return (
-          <ul key={index} className="list-disc pl-6 my-4 space-y-2 text-ink-500 dark:text-ink-200">
+          <ul key={index} className="my-4 space-y-2">
             {items.map((item, itemIdx) => (
-              <li key={itemIdx} className="text-lg leading-relaxed font-body">
-                {parseInlineMarkdown(item)}
+              <li
+                key={itemIdx}
+                className="flex gap-3 text-terminal-textMuted font-mono text-sm leading-relaxed"
+              >
+                <span className="text-terminal-green font-terminal shrink-0">$</span>
+                <span>{parseInlineCode(item)}</span>
               </li>
             ))}
           </ul>
@@ -110,74 +147,95 @@ const BlogPostDetail: React.FC<BlogPostDetailProps> = ({ slug }) => {
       }
 
       return (
-        <p key={index} className="text-ink-500 dark:text-ink-200 leading-relaxed mb-6 text-lg font-body">
-          {parseInlineMarkdown(block)}
+        <p key={index} className="text-terminal-textMuted font-mono text-sm leading-relaxed mb-6">
+          {parseInlineCode(block)}
         </p>
       );
     });
   };
 
   return (
-    <article className="min-h-screen pt-28 pb-20 bg-stone-50 dark:bg-stone-950 text-ink-900 dark:text-stone-100 transition-colors duration-300">
-      <div className="container max-w-3xl mx-auto">
+    <article className="min-h-screen pt-28 pb-20 bg-terminal-bg text-terminal-text">
+      <div className="container max-w-3xl mx-auto px-6">
         <Link
           href="/blog"
-          className="inline-flex items-center text-sm font-body font-medium text-ink-500 dark:text-ink-200 hover:text-ink-900 dark:hover:text-stone-50 transition-colors mb-8 group"
+          className="inline-flex items-center gap-1 text-terminal-textMuted hover:text-terminal-green transition-colors font-mono text-sm mb-8 group"
         >
-          <span className="transform group-hover:-translate-x-1 transition-transform mr-1.5">←</span>
-          Back to Articles
+          <span className="text-terminal-green">$</span>
+          <span>cd ../</span>
+          <span className="transform group-hover:-translate-x-1 transition-transform">←</span>
+          BACK TO LOG INDEX
         </Link>
 
-        <header className="mb-10 pb-8 border-b border-stone-200 dark:border-stone-800 transition-colors">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="px-3 py-1 bg-stone-100 dark:bg-stone-800 text-ink-500 dark:text-ink-200 rounded-md text-xs font-body font-medium uppercase tracking-wider border border-stone-200 dark:border-stone-800">
-              {post.category}
-            </span>
-            <span className="text-sm text-ink-200 dark:text-stone-600">•</span>
-            <time className="text-sm text-ink-500 dark:text-ink-200 font-body">{post.publishedAt}</time>
-            <span className="text-sm text-ink-200 dark:text-stone-600">•</span>
-            <span className="text-sm text-ink-500 dark:text-ink-200 font-body">{post.readTime}</span>
+        <div className="terminal-window">
+          <div className="terminal-header border-b border-terminal-border">
+            <div className="terminal-dot terminal-dot-close" />
+            <div className="terminal-dot terminal-dot-minimize" />
+            <div className="terminal-dot terminal-dot-maximize" />
+            <span className="terminal-title ml-3">{post.slug}.log</span>
           </div>
 
-          <h1 className="text-3xl md:text-5xl font-heading font-medium leading-tight mb-6 text-ink-900 dark:text-stone-50 transition-colors">
-            {post.title}
-          </h1>
+          <div className="p-6 space-y-6">
+            <header className="border-b border-terminal-border/50 pb-6">
+              <div className="flex flex-wrap items-center gap-3 mb-4">
+                <span className="text-terminal-green font-terminal">$</span>
+                <span className="px-2 py-1 bg-terminal-bg border border-terminal-border/50 text-terminal-amber font-mono text-xs uppercase tracking-wider">
+                  {post.category.toUpperCase()}
+                </span>
+                <span className="text-terminal-borderBright font-mono text-xs">•</span>
+                <time className="text-terminal-textMuted font-mono text-xs">{post.publishedAt.toUpperCase()}</time>
+                <span className="text-terminal-borderBright font-mono text-xs">•</span>
+                <span className="text-terminal-textMuted font-mono text-xs">{post.readTime.toUpperCase()}</span>
+              </div>
 
-          <div className="flex items-center gap-3">
-            <img
-              src={post.author.avatar}
-              alt={post.author.name}
-              className="w-10 h-10 rounded-full object-cover border border-stone-200 dark:border-stone-700"
-            />
-            <div>
-              <p className="text-sm font-body font-medium text-ink-900 dark:text-stone-100">{post.author.name}</p>
-              <p className="text-xs text-ink-200 dark:text-stone-500 font-body">Author</p>
+              <h1 className="text-terminal-text font-terminal text-2xl md:text-3xl leading-tight mb-6">
+                {post.title}
+              </h1>
+
+              <div className="flex items-center gap-4">
+                <div className="w-10 h-10 rounded-none bg-terminal-bg border border-terminal-border/50 flex items-center justify-center text-terminal-green text-xl font-bold">
+                  JS
+                </div>
+                <div>
+                  <p className="text-terminal-text font-terminal text-sm">{post.author.name}</p>
+                  <p className="text-terminal-textMuted font-mono text-xs">AUTHOR</p>
+                </div>
+              </div>
+            </header>
+
+            {post.image && (
+              <div className="relative">
+                <div className="terminal-header border-b border-terminal-border">
+                  <div className="terminal-dot terminal-dot-close" />
+                  <div className="terminal-dot terminal-dot-minimize" />
+                  <div className="terminal-dot terminal-dot-maximize" />
+                  <span className="terminal-title ml-3">header.img</span>
+                </div>
+                <img
+                  src={post.image?.src || post.image}
+                  alt={post.title}
+                  className="w-full h-auto object-cover object-top max-h-[400px] opacity-90"
+                  style={{ filter: 'contrast(1.05) brightness(0.95) saturate(0.85)' }}
+                />
+              </div>
+            )}
+
+            <div className="border-t border-terminal-border/50 pt-6">
+              {parseContent(post.content)}
+            </div>
+
+            <div className="border-t border-terminal-border/50 pt-6 flex justify-between items-center">
+              <span className="text-terminal-textMuted font-mono text-xs">
+                BROADCAST TO ZAMBIA TECH NETWORK
+              </span>
+              <Link
+                href="/blog"
+                className="text-terminal-textMuted hover:text-terminal-cyan transition-colors font-mono text-xs uppercase tracking-wider"
+              >
+                VIEW ALL ENTRIES →
+              </Link>
             </div>
           </div>
-        </header>
-
-        {post.image && (
-          <div className="mb-10 rounded-lg overflow-hidden border border-stone-200 dark:border-stone-800">
-            <img
-              src={post.image?.src || post.image}
-              alt={post.title}
-              className="w-full h-auto object-cover object-top max-h-[450px]"
-            />
-          </div>
-        )}
-
-        <div className="max-w-none">
-          {parseContent(post.content)}
-        </div>
-
-        <div className="mt-16 pt-8 border-t border-stone-200 dark:border-stone-800 transition-colors flex justify-between items-center">
-          <span className="text-sm text-ink-200 dark:text-stone-500 font-body">Shared with Zambia Tech Community</span>
-          <Link
-            href="/blog"
-            className="text-sm font-body font-medium text-ink-900 dark:text-stone-100 hover:text-ink-500 dark:hover:text-ink-200 transition-colors"
-          >
-            See more articles
-          </Link>
         </div>
       </div>
     </article>

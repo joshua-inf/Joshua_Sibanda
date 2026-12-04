@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Header from "../components/Header";
 import ClientLayout from "./ClientLayout";
 import "../index.css";
 
@@ -35,19 +34,12 @@ export default function RootLayout({
             `,
           }}
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Poppins:wght@300;400;500;600;700&family=VT323&family=JetBrains+Mono:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600&family=Press+Start+2P&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
       </head>
-      <body className="bg-stone-50 text-ink-900 dark:bg-stone-950 dark:text-stone-100 font-body font-light antialiased flex flex-col min-h-screen transition-colors duration-300">
-        <ClientLayout>
-          <Header />
-          <main className="flex-grow">{children}</main>
-          <footer className="bg-stone-100 dark:bg-stone-900 border-t border-stone-200 dark:border-stone-800 py-8 transition-colors duration-300">
-            <div className="container text-center">
-              <p className="text-ink-200 dark:text-stone-500 font-body text-sm">
-                &copy; {new Date().getFullYear()} Joshua Sibanda. All rights reserved.
-              </p>
-            </div>
-          </footer>
-        </ClientLayout>
+      <body className="bg-stone-50 text-stone-800 dark:bg-stone-950 dark:text-stone-200 font-body antialiased flex flex-col min-h-screen transition-colors duration-300">
+        <ClientLayout>{children}</ClientLayout>
       </body>
     </html>
   );

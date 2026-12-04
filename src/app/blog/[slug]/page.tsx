@@ -1,5 +1,5 @@
 import React from "react";
-import BlogPostDetail from "../../../components/BlogPostDetail";
+import BlogPostDetail from "../../../components/BlogPostDetail.v1";
 
 interface BlogPostPageProps {
   params: {

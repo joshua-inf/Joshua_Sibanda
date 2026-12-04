@@ -3,11 +3,11 @@ import Link from 'next/link';
 
 const categories = [
   {
-    title: 'Programming Languages',
+    title: 'PROGRAMMING_LANGUAGES',
     items: ['JavaScript', 'TypeScript', 'Python', 'C#', 'Java', 'SQL'],
   },
   {
-    title: 'Frameworks & Libraries',
+    title: 'FRAMEWORKS_LIBRARIES',
     items: [
       'React.js', 'Vite', 'Vue.js',
       'Node.js + Express.js', 'ASP.NET Core', 'ASP.NET Blazor', 'MudBlazor',
@@ -16,7 +16,7 @@ const categories = [
     ],
   },
   {
-    title: 'Web Development',
+    title: 'WEB_DEVELOPMENT',
     items: [
       'React.js (Hooks & Context API)', 'Tailwind CSS', 'Bootstrap',
       'Node.js (Express.js)', 'ASP.NET (Blazor Server & WASM)',
@@ -28,7 +28,7 @@ const categories = [
     ],
   },
   {
-    title: 'Infrastructure & DevOps',
+    title: 'INFRASTRUCTURE_DEVOPS',
     items: [
       'Linux VPS Management (Ubuntu)', 'Coolify',
       'Nginx & Traefik (reverse proxies, load balancing)',
@@ -38,7 +38,7 @@ const categories = [
     ],
   },
   {
-    title: 'Databases',
+    title: 'DATABASES',
     items: [
       'MySQL', 'MongoDB', 'Supabase (PostgreSQL)',
       'CRUD Operations', 'Schema Design', 'Query Optimization',
@@ -46,7 +46,7 @@ const categories = [
     ],
   },
   {
-    title: 'Dev Tools & Communication',
+    title: 'DEV_TOOLS_COMMUNICATION',
     items: [
       'VS Code', 'Rider', 'Postman', 'Git / GitHub', 'Figma',
       'Adobe Photoshop & Illustrator',
@@ -59,51 +59,61 @@ const categories = [
 
 const Skills: React.FC = () => {
   return (
-    <section id="skills" className="py-24 bg-stone-50 dark:bg-stone-950 transition-colors duration-300">
+    <section id="skills" className="py-24 relative" aria-labelledby="skills-heading">
       <div className="container">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-16">
-          <div className="lg:col-span-4">
-            <p className="text-sm font-body font-medium tracking-wider uppercase text-ink-200 dark:text-ink-100 mb-6">
-              Capabilities
-            </p>
-            <h2 className="text-4xl md:text-5xl font-heading font-medium leading-[1.05] text-ink-900 dark:text-stone-50 mb-6">
-              Skills & Technologies
-            </h2>
-            <p className="text-ink-500 dark:text-ink-200 font-body text-sm leading-relaxed mb-8 max-w-sm">
-              A pragmatic toolkit spanning full-stack web development,
-              mobile apps, database architecture, and cloud infrastructure.
-            </p>
-            <Link
-              href="/skills"
-              className="inline-flex items-center text-sm font-body font-medium text-ink-900 dark:text-stone-100 hover:text-ink-500 dark:hover:text-ink-200 transition-colors group"
-            >
-              Explore Detailed Narrative
-              <span className="transform group-hover:translate-x-1 transition-transform ml-1.5">→</span>
-            </Link>
-          </div>
+        <div className="mb-12">
+          <p className="section-subheader">$ cat ./skills/manifest.json</p>
+          <h2 id="skills-heading" className="section-header">SKILLS & TECHNOLOGIES</h2>
+          <p className="text-terminal-textMuted font-mono text-sm leading-relaxed max-w-2xl">
+            A pragmatic toolkit spanning full-stack web development, mobile apps, database architecture, and cloud infrastructure.
+          </p>
+        </div>
 
-          <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-12 gap-y-12">
-              {categories.map((cat) => (
-                <div key={cat.title}>
-                  <h3 className="text-sm font-body font-medium tracking-wider uppercase text-ink-200 dark:text-ink-100 mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 xl:gap-8">
+          {categories.map((cat, catIndex) => (
+            <div
+              key={cat.title}
+              className="card-terminal group boot-sequence"
+              style={{ animationDelay: `${catIndex * 100}ms` }}
+            >
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-terminal-green text-lg font-terminal">[</span>
+                  <h3 className="text-terminal-text font-terminal text-sm uppercase tracking-wider">
                     {cat.title}
                   </h3>
-                  <ul className="space-y-2.5">
-                    {cat.items.map((skill) => (
-                      <li
-                        key={skill}
-                        className="flex items-start text-ink-900 dark:text-stone-100 font-body text-base leading-snug"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-ink-900 dark:bg-stone-100 mr-3 mt-2 flex-shrink-0" />
-                        {skill}
-                      </li>
-                    ))}
-                  </ul>
+                  <span className="text-terminal-green text-lg font-terminal">]</span>
                 </div>
-              ))}
+                <span className="text-terminal-textMuted text-xs font-mono">
+                  {cat.items.length} modules
+                </span>
+              </div>
+
+              <ul className="space-y-2 max-h-64 overflow-y-auto pr-2">
+                {cat.items.map((skill, skillIndex) => (
+                  <li
+                    key={skill}
+                    className="flex items-center gap-3 text-terminal-textMuted font-mono text-sm leading-snug group-hover:text-terminal-text transition-colors duration-150 cursor-default"
+                    style={{ animationDelay: `${skillIndex * 30}ms` }}
+                  >
+                    <span className="text-terminal-green font-terminal">$</span>
+                    <span className="text-terminal-blue">{skill}</span>
+                    <span className="ml-auto text-terminal-borderBright font-terminal text-xs">[OK]</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-4 pt-4 border-t border-terminal-border/50">
+                <Link
+                  href="/skills"
+                  className="inline-flex items-center gap-1 text-terminal-textMuted hover:text-terminal-green transition-colors font-mono text-xs uppercase tracking-wider group"
+                >
+                  VIEW DETAILED MANIFEST
+                  <span className="transform group-hover:translate-x-1 transition-transform text-terminal-green">→</span>
+                </Link>
+              </div>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
